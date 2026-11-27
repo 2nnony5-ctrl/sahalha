@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سَهِّلها | ورقك جاهز.. وخطواتك أسهل.</title>
+  <meta name="description" content="دليل عربي مبسط للمواطن المصري: اعرف إيه الأوراق المطلوبة، وخطوات استخراج أي مستند حكومي، وأين تذهب، مع روابط المنصات الرسمية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Cairo', 'sans-serif'] }, colors: { navy: '#0b2545', brand: '#16a34a' } } }, dir: 'rtl' };</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="sah-container hero-inner">
+        <div class="eyebrow">الدليل الحكومي المبسّط للمواطن المصري</div>
+        <h1>ورقك جاهز.. وخطواتك أسهل.</h1>
+        <p>اكتب اسم الورقة أو المعاملة اللي محتاجها، وهندلك على الطريق: الأوراق المطلوبة، الخطوات بالترتيب، وأين تذهب — بروابط رسمية واضحة.</p>
+        <form class="search-panel" id="heroSearchForm" role="search">
+          <input id="heroSearch" type="search" aria-label="ابحث عن خدمة حكومية" placeholder="عايز تطلع ورقة إيه؟ اكتب اسم الخدمة وهندلك على الطريق.">
+          <button class="btn btn-primary" type="submit">ابحث الآن</button>
+        </form>
+        <div class="quick-terms">
+          <button type="button" data-quick="بطاقة رقم قومي">بطاقة رقم قومي</button>
+          <button type="button" data-quick="عايز أسافر">اسأل عن السفر</button>
+          <button type="button" data-quick="رخصة قيادة">رخصة قيادة</button>
+          <button type="button" data-quick="شهادة ميلاد">شهادة ميلاد</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>7</strong><span>أقسام للخدمات الحكومية</span></div>
+          <div><strong>3</strong><span>أنواع واضحة لطريقة التقديم</span></div>
+          <div><strong>27</strong><span>محافظة في دليل الأماكن</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sah-container">
+        <div class="section-head">
+          <div class="eyebrow">ابدأ من هنا</div>
+          <h2>أقسام الخدمات الحكومية</h2>
+          <p>اختر القسم الذي يناسبك، وستجد تحته كل الخدمات مع شرح مبسّط وطريقة التقديم.</p>
+        </div>
+        <div class="grid grid-4" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-sm" style="background:#e9f1f8">
+      <div class="sah-container">
+        <div class="section-head">
+          <h2>الخدمات الأكثر استخداماً</h2>
+          <p>أشهر المعاملات التي يبحث عنها المواطنون، مختارة لتجربة سريعة وواضحة.</p>
+        </div>
+        <div class="grid grid-3" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sah-container">
+        <div class="section-head">
+          <div class="eyebrow">اختر طريقتك</div>
+          <h2>خدمات أونلاين بالكامل</h2>
+          <p>تبدأ وتنتهي داخل المنصة الرسمية. سَهِّلها يوجهك إلى الرابط ولا يطلب منك بياناتك.</p>
+        </div>
+        <div class="grid grid-3" id="onlineGrid"></div>
+        <div class="section-head" style="margin-top:46px">
+          <h2>خدمات تحتاج حضوراً شخصياً</h2>
+          <p>تتطلب زيارة السجل المدني أو إدارة المرور أو مكتب التوثيق. تحقق من العنوان والمواعيد قبل الذهاب.</p>
+        </div>
+        <div class="grid grid-3" id="offlineGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-sm" style="background:#fff">
+      <div class="sah-container">
+        <div class="section-head"><h2>كيف تستخدم سَهِّلها؟</h2><p>أربع خطوات بسيطة من أول سؤال إلى آخر ورقة في يدك.</p></div>
+        <div class="how-grid">
+          <div class="how-step"><div class="num">1</div><h3>اكتب اسم الخدمة</h3><p>ابحث بالاسم أو بكلمات بسيطة مثل «عايز أطلع بطاقة» أو «عايز أسافر».</p></div>
+          <div class="how-step"><div class="num">2</div><h3>اختر حالتك</h3><p>بعض الخدمات تختلف إجراءاتها بحسب الحالة؛ اختر ما ينطبق عليك لتظهر لك التعليمات الصحيحة.</p></div>
+          <div class="how-step"><div class="num">3</div><h3>جهّز أوراقك</h3><p>استخدم قائمة المستندات التفاعلية، وضع علامة أمام كل ورقة تجهّزها.</p></div>
+          <div class="how-step"><div class="num">4</div><h3>اتبع الرابط الرسمي</h3><p>انتقل إلى المنصة الحكومية أو اذهب إلى المكان الموضح في دليل «أروح فين؟».</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sm">
+      <div class="sah-container">
+        <div class="section-head"><h2>آخر الخدمات التي شاهدتها</h2><p>محفوظة داخل متصفحك فقط لتعود إليها بسرعة.</p></div>
+        <div id="recentHome"></div>
+      </div>
+    </section>
+
+    <section class="section section-sm" style="background:#fff" id="faq">
+      <div class="sah-narrow">
+        <div class="section-head center"><div class="eyebrow">إجابات واضحة</div><h2>الأسئلة الشائعة</h2></div>
+        <div id="homeFaq"></div>
+        <div class="center" style="margin-top:22px"><a class="btn btn-outline" href="pages/assistant.html">اسأل سَهِّلها</a></div>
+      </div>
+    </section>
+
+    <section class="section section-sm">
+      <div class="sah-container">
+        <div class="card" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <div><h2>مش عارف تبدأ منين؟</h2><p class="muted">اسأل سَهِّلها وسيساعدك في اختيار الخدمة المناسبة خطوة بخطوة.</p></div>
+          <a class="btn btn-primary" href="pages/assistant.html">ابدأ المحادثة</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+  <div id="sahToast" class="toast" role="status"></div>
+</body>
+</html>
